@@ -10,7 +10,7 @@ jobs:
   integration_test-linux:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -24,7 +24,7 @@ jobs:
   integration_test-macos:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -34,9 +34,12 @@ jobs:
       # - working-directory: ./packages/window_manager/example
       #   run: flutter test integration_test -v
   integration_test-windows:
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v5
+      - name: Ensure unzip is available
+        shell: bash
+        run: command -v unzip >/dev/null 2>&1 || choco install unzip -y
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
